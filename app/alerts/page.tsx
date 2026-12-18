@@ -346,7 +346,7 @@ export default function AlertsPage() {
                       ))
                       .map(([channel, status]) => {
                         const normalized = status.toLowerCase();
-                        const state = normalized.startsWith("sent") || normalized.startsWith("accepted") || normalized.startsWith("delivered")
+                        const state = normalized.startsWith("partial")                           ? "partial"                           : normalized.startsWith("sent") || normalized.startsWith("accepted") || normalized.startsWith("delivered")
                           ? "sent"
                           : "failed";
                         const label = channel.toLowerCase() === "email"
@@ -354,7 +354,7 @@ export default function AlertsPage() {
                           : channel.toLowerCase() === "push"
                             ? "Push"
                             : "SMS";
-                        const displayState = (
+                        const displayState = state === "partial" ? status : (
                           channel.toLowerCase() === "push"
                           && normalized.startsWith("accepted")
                         )
